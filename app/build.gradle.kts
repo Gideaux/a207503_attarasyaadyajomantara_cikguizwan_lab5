@@ -4,8 +4,16 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// ─── Project 2: Firebase (optional) ──────────────────────────────────────────
+// The Google Services plugin is only applied when a real google-services.json is
+// present. This keeps the project buildable (Room + Retrofit + Camera still work)
+// even before Firebase is configured. See README "Firebase setup" section.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
-    namespace = "com.example.a207503_attarasyaadyajomantara_cikguizwan_lab5"
+    namespace = "com.example.a207503_attarasyaadyajomantara_cikguizwan_project2"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -13,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.a207503_attarasyaadyajomantara_cikguizwan_lab5"
+        applicationId = "com.example.a207503_attarasyaadyajomantara_cikguizwan_project2"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -51,6 +59,24 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
+
+    // ── Project 2 · Pillar 3: Internet data via Retrofit (Open Trivia DB) ──
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp.logging)
+
+    // ── Project 2 · Pillar 2: Cloud sync via Firebase Firestore ──
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services)
+
+    // ── Project 2 · Pillar 4: Camera + ML Kit QR scanning, plus ZXing QR generation ──
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.zxing.core)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

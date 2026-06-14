@@ -2,6 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Project 2: required for Retrofit (Open Trivia DB) and Firebase Firestore -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Project 2: required for the QR-scanning camera sensor -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
     <application
         android:name=".KouleejApplication"
         android:allowBackup="true"
@@ -11,12 +17,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.A207503_AttarasyaAdyaJomantara_CikguIzwan_Lab5">
+        android:theme="@style/Theme.A207503_AttarasyaAdyaJomantara_CikguIzwan_Project2">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.A207503_AttarasyaAdyaJomantara_CikguIzwan_Lab5">
+            android:theme="@style/Theme.A207503_AttarasyaAdyaJomantara_CikguIzwan_Project2">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
